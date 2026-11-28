@@ -8,35 +8,31 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body class="bg-slate-950 text-white min-h-screen flex flex-col justify-between">
-  <!-- Barre de navigation principale -->
   <header class="sticky top-0 z-30 border-b border-amber-500/30 bg-slate-900/95 backdrop-blur px-4 md:px-6 py-3.5">
     <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-3">
-      <div class="flex items-center gap-3">
-        <div>
-          <span class="text-[10px] font-bold tracking-widest uppercase text-amber-400 block">EFL • eFootball Mobile</span>
-          <h1 class="text-lg md:text-xl font-black tracking-tight text-white">EFOOTBALL LEAGUE</h1>
-        </div>
+      <div>
+        <span class="text-[10px] font-bold tracking-widest uppercase text-amber-400 block">EFL • eFootball Mobile</span>
+        <h1 class="text-lg md:text-xl font-black tracking-tight text-white">EFOOTBALL LEAGUE</h1>
       </div>
 
-      <!-- Menu de navigation visible par tous les visiteurs -->
       <nav class="flex flex-wrap items-center gap-1.5 md:gap-2 text-xs font-bold">
-        <button onclick="switchTab('accueil')" data-tab="accueil"
+        <button type="button" data-tab="accueil"
           class="nav-btn px-3 py-2 rounded-lg bg-amber-400 text-slate-950 transition">
           Accueil
         </button>
-        <button onclick="switchTab('tournois')" data-tab="tournois"
+        <button type="button" data-tab="tournois"
           class="nav-btn px-3 py-2 rounded-lg bg-slate-800 text-slate-300 hover:text-white transition">
           Tournois
         </button>
-        <button onclick="switchTab('classement')" data-tab="classement"
+        <button type="button" data-tab="classement"
           class="nav-btn px-3 py-2 rounded-lg bg-slate-800 text-slate-300 hover:text-white transition">
           Classement
         </button>
-        <button onclick="switchTab('reglement')" data-tab="reglement"
+        <button type="button" data-tab="reglement"
           class="nav-btn px-3 py-2 rounded-lg bg-slate-800 text-slate-300 hover:text-white transition">
           Règlement
         </button>
-        <button onclick="switchTab('inscription')" data-tab="inscription"
+        <button type="button" data-tab="inscription"
           class="nav-btn px-3.5 py-2 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 hover:bg-emerald-500/30 transition">
           Rejoindre
         </button>
@@ -46,13 +42,12 @@
 
   <main class="max-w-5xl w-full mx-auto px-4 md:px-6 py-8 space-y-8 flex-1">
 
-    <!-- ONGLET 1 : ACCUEIL (Aperçu global de la plateforme) -->
     <div id="tab-accueil" class="tab-panel space-y-8">
       <section class="rounded-2xl bg-gradient-to-br from-slate-900 via-slate-900 to-amber-950/40 border border-amber-500/30 p-6 md:p-10 shadow-xl space-y-5">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <span class="text-xs uppercase tracking-widest text-amber-400 font-bold">Plateforme Officielle eFootball Mobile</span>
-          <span id="db-status" class="text-xs px-3 py-1 rounded-full bg-slate-800 border border-slate-700 text-slate-300">
-            Connexion...
+          <span id="db-status" class="text-xs px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300">
+            Plateforme prête
           </span>
         </div>
 
@@ -64,22 +59,21 @@
         </p>
 
         <div class="flex flex-wrap gap-3 pt-2">
-          <button onclick="switchTab('inscription')"
+          <button type="button" data-goto="inscription"
             class="px-6 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs md:text-sm uppercase tracking-wider transition shadow-lg">
             Intégrer la communauté
           </button>
-          <button onclick="switchTab('tournois')"
+          <button type="button" data-goto="tournois"
             class="px-5 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs md:text-sm border border-slate-700 transition">
             Explorer les tournois
           </button>
         </div>
       </section>
 
-      <!-- Chiffres clés & aperçu des fonctionnalités -->
       <section class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
         <div class="rounded-xl bg-slate-900 border border-slate-800 p-4">
           <p class="text-xs text-slate-400 uppercase font-semibold">Membres actifs</p>
-          <p id="stat-members" class="text-2xl font-black text-amber-400 mt-1">--</p>
+          <p id="stat-members" class="text-2xl font-black text-amber-400 mt-1">0</p>
         </div>
         <div class="rounded-xl bg-slate-900 border border-slate-800 p-4">
           <p class="text-xs text-slate-400 uppercase font-semibold">Mode de jeu</p>
@@ -87,7 +81,7 @@
         </div>
         <div class="rounded-xl bg-slate-900 border border-slate-800 p-4">
           <p class="text-xs text-slate-400 uppercase font-semibold">Formats</p>
-          <p class="text-lg md:text-xl font-black text-white mt-1">Ligues & Coupes</p>
+          <p class="text-lg md:text-xl font-black text-white mt-1">Ligues &amp; Coupes</p>
         </div>
         <div class="rounded-xl bg-slate-900 border border-slate-800 p-4">
           <p class="text-xs text-slate-400 uppercase font-semibold">Preuves Matchs</p>
@@ -95,27 +89,26 @@
         </div>
       </section>
 
-      <!-- Cartes de découverte rapide -->
       <section class="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <div onclick="switchTab('tournois')" class="cursor-pointer rounded-2xl bg-slate-900 border border-slate-800 hover:border-amber-500/40 p-5 space-y-2 transition">
+        <div data-goto="tournois" class="cursor-pointer rounded-2xl bg-slate-900 border border-slate-800 hover:border-amber-500/40 p-5 space-y-2 transition">
           <span class="text-xs font-bold uppercase tracking-wider text-amber-400">01 • Compétitions</span>
-          <h3 class="text-lg font-black text-white">Tournois & Divisions</h3>
+          <h3 class="text-lg font-black text-white">Tournois &amp; Divisions</h3>
           <p class="text-xs text-slate-400 leading-relaxed">
             Consulte les ligues ouvertes, les places disponibles et les calendriers de journées avant de t'inscrire.
           </p>
         </div>
 
-        <div onclick="switchTab('classement')" class="cursor-pointer rounded-2xl bg-slate-900 border border-slate-800 hover:border-amber-500/40 p-5 space-y-2 transition">
+        <div data-goto="classement" class="cursor-pointer rounded-2xl bg-slate-900 border border-slate-800 hover:border-amber-500/40 p-5 space-y-2 transition">
           <span class="text-xs font-bold uppercase tracking-wider text-amber-400">02 • Performances</span>
-          <h3 class="text-lg font-black text-white">Classements & Membres</h3>
+          <h3 class="text-lg font-black text-white">Classements &amp; Membres</h3>
           <p class="text-xs text-slate-400 leading-relaxed">
             Visualise les tableaux de points, la différence de buts et la liste des joueurs déjà inscrits dans la communauté.
           </p>
         </div>
 
-        <div onclick="switchTab('reglement')" class="cursor-pointer rounded-2xl bg-slate-900 border border-slate-800 hover:border-amber-500/40 p-5 space-y-2 transition">
+        <div data-goto="reglement" class="cursor-pointer rounded-2xl bg-slate-900 border border-slate-800 hover:border-amber-500/40 p-5 space-y-2 transition">
           <span class="text-xs font-bold uppercase tracking-wider text-amber-400">03 • Fair-Play</span>
-          <h3 class="text-lg font-black text-white">Charte & Règlement</h3>
+          <h3 class="text-lg font-black text-white">Charte &amp; Règlement</h3>
           <p class="text-xs text-slate-400 leading-relaxed">
             Smart Assist interdit, délais de match, validation par capture d'écran : découvre nos règles officielles.
           </p>
@@ -123,14 +116,13 @@
       </section>
     </div>
 
-    <!-- ONGLET 2 : TOURNOIS (Aperçu visiteur) -->
     <div id="tab-tournois" class="tab-panel hidden space-y-6">
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 class="text-2xl font-black text-amber-400">Tournois & Divisions EFL</h2>
+          <h2 class="text-2xl font-black text-amber-400">Tournois &amp; Divisions EFL</h2>
           <p class="text-sm text-slate-400">Aperçu des compétitions organisées sur la plateforme.</p>
         </div>
-        <button onclick="switchTab('inscription')"
+        <button type="button" data-goto="inscription"
           class="px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs uppercase tracking-wider">
           Créer un compte pour participer
         </button>
@@ -148,7 +140,7 @@
           </p>
           <div class="pt-2 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
             <span>Places : 20 joueurs</span>
-            <button onclick="switchTab('inscription')" class="text-amber-400 font-bold hover:underline">S'inscrire →</button>
+            <button type="button" data-goto="inscription" class="text-amber-400 font-bold hover:underline">S'inscrire →</button>
           </div>
         </div>
 
@@ -163,20 +155,19 @@
           </p>
           <div class="pt-2 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
             <span>Places : 32 joueurs</span>
-            <button onclick="switchTab('inscription')" class="text-amber-400 font-bold hover:underline">Réserver ma place →</button>
+            <button type="button" data-goto="inscription" class="text-amber-400 font-bold hover:underline">Réserver ma place →</button>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- ONGLET 3 : CLASSEMENT & MEMBRES (Aperçu visiteur en direct depuis Supabase) -->
     <div id="tab-classement" class="tab-panel hidden space-y-6">
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 class="text-2xl font-black text-amber-400">Classement & Joueurs inscrits</h2>
+          <h2 class="text-2xl font-black text-amber-400">Classement &amp; Joueurs inscrits</h2>
           <p class="text-sm text-slate-400">Découvre les membres déjà présents dans l'arène EFL.</p>
         </div>
-        <button onclick="switchTab('inscription')"
+        <button type="button" data-goto="inscription"
           class="px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs uppercase tracking-wider">
           Rejoindre le classement
         </button>
@@ -188,12 +179,11 @@
           <span id="members-badge" class="text-xs font-bold px-3 py-1 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30">0 membre</span>
         </div>
         <div id="members-list" class="space-y-2 text-sm text-slate-300">
-          Chargement des membres...
+          Aucun membre inscrit pour l'instant. Sois le premier à rejoindre la communauté !
         </div>
       </div>
     </div>
 
-    <!-- ONGLET 4 : RÈGLEMENT (Aperçu visiteur) -->
     <div id="tab-reglement" class="tab-panel hidden space-y-6">
       <div class="rounded-2xl bg-slate-900 border border-slate-800 p-6 md:p-8 space-y-5">
         <h2 class="text-2xl font-black text-amber-400">Règlement Officiel EFOOTBALL LEAGUE</h2>
@@ -207,12 +197,12 @@
             <p class="text-xs text-slate-400">À la fin de chaque rencontre, les joueurs soumettent la capture du score final et des statistiques pour mise à jour officielle du classement.</p>
           </div>
           <div class="p-4 rounded-xl bg-slate-950 border border-slate-800">
-            <h3 class="font-bold text-white mb-1">3. Respect des délais & communication WhatsApp</h3>
+            <h3 class="font-bold text-white mb-1">3. Respect des délais &amp; communication WhatsApp</h3>
             <p class="text-xs text-slate-400">Les rencontres doivent être disputées dans le créneau fixé par l'organisateur. Le numéro WhatsApp renseigné à l'inscription facilite la prise de contact entre adversaires.</p>
           </div>
         </div>
         <div class="pt-2">
-          <button onclick="switchTab('inscription')"
+          <button type="button" data-goto="inscription"
             class="px-6 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs uppercase tracking-wider">
             J'accepte les règles — Créer mon compte
           </button>
@@ -220,7 +210,6 @@
       </div>
     </div>
 
-    <!-- ONGLET 5 : INSCRIPTION (Formulaire exact demandé) -->
     <div id="tab-inscription" class="tab-panel hidden">
       <section class="max-w-2xl mx-auto rounded-2xl bg-gradient-to-br from-slate-900 via-slate-900 to-amber-950/40 border border-amber-500/30 p-6 md:p-8 shadow-xl space-y-6">
         <div class="text-center space-y-2">
@@ -318,33 +307,21 @@
   </footer>
 
   <script>
-    const SUPABASE_URL = "https://rlcjmypxzauxfvezetha.supabase.co";
-    const SUPABASE_ANON_KEY = "sb_publishable_BcurzqWZZ5UsWhMcwm5Xbg_AT3G4h3q";
-
-    const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-
-    const statusEl = document.getElementById("db-status");
-    const statMembersEl = document.getElementById("stat-members");
-    const membersBadgeEl = document.getElementById("members-badge");
-    const membersListEl = document.getElementById("members-list");
-
-    const formEl = document.getElementById("register-form");
-    const submitBtn = document.getElementById("submit-btn");
-    const feedbackEl = document.getElementById("form-feedback");
-
-    if (client) {
-      statusEl.textContent = "Plateforme en ligne • Prêt";
-      statusEl.className = "text-xs px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300";
-    }
-
     function switchTab(tabName) {
-      document.querySelectorAll(".tab-panel").forEach((el) => el.classList.add("hidden"));
-      const target = document.getElementById("tab-" + tabName);
-      if (target) target.classList.remove("hidden");
+      var panels = document.querySelectorAll(".tab-panel");
+      for (var i = 0; i < panels.length; i++) {
+        panels[i].classList.add("hidden");
+      }
+      var target = document.getElementById("tab-" + tabName);
+      if (target) {
+        target.classList.remove("hidden");
+      }
 
-      document.querySelectorAll(".nav-btn").forEach((btn) => {
-        const isActive = btn.dataset.tab === tabName;
-        if (btn.dataset.tab === "inscription") {
+      var btns = document.querySelectorAll(".nav-btn");
+      for (var j = 0; j < btns.length; j++) {
+        var btn = btns[j];
+        var isActive = btn.getAttribute("data-tab") === tabName;
+        if (btn.getAttribute("data-tab") === "inscription") {
           btn.className = isActive
             ? "nav-btn px-3.5 py-2 rounded-lg bg-amber-400 text-slate-950 transition"
             : "nav-btn px-3.5 py-2 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 hover:bg-emerald-500/30 transition";
@@ -353,16 +330,47 @@
             ? "nav-btn px-3 py-2 rounded-lg bg-amber-400 text-slate-950 transition"
             : "nav-btn px-3 py-2 rounded-lg bg-slate-800 text-slate-300 hover:text-white transition";
         }
-      });
+      }
 
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    async function loadMembersPreview() {
-      const { data, error } = await client
-        .from("profiles")
-        .select("efootball_pseudo, country, created_at")
-        .order("created_at", { ascending: false });
+    document.addEventListener("click", function (event) {
+      var navBtn = event.target.closest("[data-tab]");
+      if (navBtn) {
+        switchTab(navBtn.getAttribute("data-tab"));
+        return;
+      }
+      var gotoBtn = event.target.closest("[data-goto]");
+      if (gotoBtn) {
+        switchTab(gotoBtn.getAttribute("data-goto"));
+      }
+    });
 
-      if (error) {
-        statMemb
+    (function initSupabase() {
+      var SUPABASE_URL = "https://rlcjmypxzauxfvezetha.supabase.co";
+      var SUPABASE_ANON_KEY = "sb_publishable_BcurzqWZZ5UsWhMcwm5Xbg_AT3G4h3q";
+
+      if (!window.supabase || typeof window.supabase.createClient !== "function") {
+        return;
+      }
+
+      var client = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+      var statusEl = document.getElementById("db-status");
+      var statMembersEl = document.getElementById("stat-members");
+      var membersBadgeEl = document.getElementById("members-badge");
+      var membersListEl = document.getElementById("members-list");
+      var formEl = document.getElementById("register-form");
+      var submitBtn = document.getElementById("submit-btn");
+      var feedbackEl = document.getElementById("form-feedback");
+
+      if (statusEl) {
+        statusEl.textContent = "Supabase connecté • Prêt";
+      }
+
+      function showFeedback(message, isError) {
+        if (!feedbackEl) return;
+        feedbackEl.textContent = message;
+        feedbackEl.className = isError
+          ? "text-sm px-4 py-3 rounded-xl border bg-rose-950/60 border-rose-500/40 text-rose-200"
+          : "text-sm px-4 py-3 rounded-xl border 
