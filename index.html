@@ -212,7 +212,7 @@
         </div>
       </div>
     </section>
-        <!-- SECTION INSCRIPTION -->
+            <!-- SECTION INSCRIPTION -->
     <section id="sec-inscription" style="display: none;">
       <div class="max-w-2xl mx-auto rounded-2xl bg-gradient-to-br from-slate-900 via-slate-900 to-amber-950/40 border border-amber-500/30 p-6 md:p-8 shadow-xl space-y-6">
         <div class="text-center space-y-2">
@@ -229,7 +229,7 @@
             <label for="full_name" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">
               Nom complet *
             </label>
-            <input id="full_name" type="text" required placeholder="Ex: Yacouba Coulibaly"
+            <input id="full_name" type="text" required placeholder="Ex: Moussa Diarra"
               class="w-full rounded-xl bg-slate-950 border border-slate-700 px-4 py-3 text-sm text-white focus:border-amber-400 focus:outline-none" />
           </div>
 
@@ -240,7 +240,7 @@
               </label>
               <select id="gender" required
                 class="w-full rounded-xl bg-slate-950 border border-slate-700 px-4 py-3 text-sm text-white focus:border-amber-400 focus:outline-none">
-                <option value="" disabled selected>Choisir...</option>
+                <option value="" disabled selected>Ex: Homme ou Femme</option>
                 <option value="Homme">Homme</option>
                 <option value="Femme">Femme</option>
               </select>
@@ -250,7 +250,7 @@
               <label for="efootball_pseudo" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">
                 Pseudo eFootball *
               </label>
-              <input id="efootball_pseudo" type="text" required placeholder="Ex: Darksoul"
+              <input id="efootball_pseudo" type="text" required placeholder="Ex: Striker_99"
                 class="w-full rounded-xl bg-slate-950 border border-slate-700 px-4 py-3 text-sm text-white focus:border-amber-400 focus:outline-none" />
             </div>
           </div>
@@ -260,7 +260,7 @@
               <label for="country" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">
                 Pays *
               </label>
-              <input id="country" type="text" required placeholder="Ex: Burkina Faso"
+              <input id="country" type="text" required placeholder="Ex: Côte d'Ivoire"
                 class="w-full rounded-xl bg-slate-950 border border-slate-700 px-4 py-3 text-sm text-white focus:border-amber-400 focus:outline-none" />
             </div>
 
@@ -268,25 +268,7 @@
               <label for="whatsapp_number" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">
                 Numéro WhatsApp *
               </label>
-              <input id="whatsapp_number" type="tel" required placeholder="Ex: +226 70 00 00 00"
-                class="w-full rounded-xl bg-slate-950 border border-slate-700 px-4 py-3 text-sm text-white focus:border-amber-400 focus:outline-none" />
-            </div>
-          </div>
-
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div>
-              <label for="password" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">
-                Mot de passe *
-              </label>
-              <input id="password" type="password" required minlength="6" placeholder="6 caractères minimum"
-                class="w-full rounded-xl bg-slate-950 border border-slate-700 px-4 py-3 text-sm text-white focus:border-amber-400 focus:outline-none" />
-            </div>
-
-            <div>
-              <label for="confirm_password" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">
-                Confirmer mot de passe *
-              </label>
-              <input id="confirm_password" type="password" required minlength="6" placeholder="Répéter le mot de passe"
+              <input id="whatsapp_number" type="tel" required placeholder="Ex: +225 07 00 00 00 00"
                 class="w-full rounded-xl bg-slate-950 border border-slate-700 px-4 py-3 text-sm text-white focus:border-amber-400 focus:outline-none" />
             </div>
           </div>
@@ -302,7 +284,7 @@
         <div id="form-feedback" style="display: none;" class="text-sm px-4 py-3 rounded-xl border"></div>
       </div>
     </section>
-
+    
   </main>
 
   <footer class="border-t border-slate-800 px-6 py-4 text-center text-xs text-slate-500">
@@ -311,33 +293,9 @@
 
   <script>
     var SECTIONS = ["accueil", "tournois", "classement", "reglement", "inscription"];
-
-    function openSection(name) {
-      for (var i = 0; i < SECTIONS.length; i++) {
-        var key = SECTIONS[i];
-        var sec = document.getElementById("sec-" + key);
-        var btn = document.getElementById("btn-" + key);
-        if (sec) {
-          sec.style.display = (key === name) ? "block" : "none";
-        }
-        if (btn) {
-          if (key === "inscription") {
-            btn.className = (key === name)
-              ? "px-3.5 py-2 rounded-lg bg-amber-400 text-slate-950"
-              : "px-3.5 py-2 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-500/40";
-          } else {
-            btn.className = (key === name)
-              ? "px-3 py-2 rounded-lg bg-amber-400 text-slate-950"
-              : "px-3 py-2 rounded-lg bg-slate-800 text-slate-300";
-          }
-        }
-      }
-      window.scrollTo(0, 0);
-    }
-
     (function () {
       var SUPABASE_URL = "https://rlcjmypxzauxfvezetha.supabase.co";
-      var SUPABASE_ANON_KEY = "sb_publishable_BcurzqWZZ5UgWhMcwm5Xbg_AT3G4h3q"
+      var SUPABASE_ANON_KEY = "sb_publishable_BcurzqWZZ5UsWhMcwm5Xbg_AT3G4h3q";
 
       if (!window.supabase || typeof window.supabase.createClient !== "function") return;
 
@@ -393,13 +351,6 @@
           var efootballPseudo = document.getElementById("efootball_pseudo").value.trim();
           var country = document.getElementById("country").value.trim();
           var whatsappRaw = document.getElementById("whatsapp_number").value.trim();
-          var password = document.getElementById("password").value;
-          var confirmPassword = document.getElementById("confirm_password").value;
-
-          if (password !== confirmPassword) {
-            showFeedback("Les deux mots de passe ne correspondent pas.", true);
-            return;
-          }
 
           var cleanDigits = whatsappRaw.replace(/\D/g, "");
           if (cleanDigits.length < 6) {
@@ -410,61 +361,32 @@
           submitBtn.disabled = true;
           submitBtn.textContent = "Inscription en cours...";
 
-          var authEmail = cleanDigits + "@efl-community.app";
+          client.from("profiles").insert([{
+            full_name: fullName,
+            gender: gender,
+            efootball_pseudo: efootballPseudo,
+            country: country,
+            whatsapp_number: whatsappRaw
+          }]).then(function (profRes) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = "ENTER THE communauté";
 
-          client.auth.signUp({
-            email: authEmail,
-            password: password,
-            options: {
-              data: {
-                full_name: fullName,
-                efootball_pseudo: efootballPseudo,
-                whatsapp_number: whatsappRaw
-              }
-            }
-          }).then(function (authRes) {
-            if (authRes.error) {
-              submitBtn.disabled = false;
-              submitBtn.textContent = "ENTER THE communauté";
-              showFeedback("Erreur lors de la création du compte : " + authRes.error.message, true);
+            if (profRes.error) {
+              showFeedback("Erreur d'inscription : " + profRes.error.message, true);
               return;
             }
 
-            var userId = authRes.data && authRes.data.user ? authRes.data.user.id : null;
-            if (!userId) {
-              submitBtn.disabled = false;
-              submitBtn.textContent = "ENTER THE communauté";
-              formEl.reset();
-              showFeedback("Compte créé pour " + efootballPseudo + " !");
-              return;
-            }
-
-            client.from("profiles").insert([{
-              id: userId,
-              full_name: fullName,
-              gender: gender,
-              efootball_pseudo: efootballPseudo,
-              country: country,
-              whatsapp_number: whatsappRaw
-            }]).then(function (profRes) {
-              submitBtn.disabled = false;
-              submitBtn.textContent = "ENTER THE communauté";
-
-              if (profRes.error) {
-                showFeedback("Compte créé, mais erreur profil : " + profRes.error.message, true);
-                return;
-              }
-
-              formEl.reset();
-              showFeedback("Bienvenue dans EFOOTBALL COMMUNAUTÉ, " + efootballPseudo + " ! Ton inscription est validée.");
-              loadMembersPreview();
-            });
+            formEl.reset();
+            showFeedback("Bienvenue dans EFOOTBALL COMMUNAUTÉ, " + efootballPseudo + " ! Ton inscription est validée.");
+            loadMembersPreview();
           });
         });
       }
 
       loadMembersPreview();
     })();
+                  
+    
   </script>
 </body>
   </html>
