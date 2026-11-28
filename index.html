@@ -18,32 +18,69 @@
     </span>
   </header>
 
-  <main class="max-w-4xl w-full mx-auto px-6 py-12 space-y-8">
-    <section class="rounded-2xl bg-gradient-to-br from-slate-900 via-slate-900 to-amber-950/40 border border-amber-500/30 p-8 shadow-xl">
+  <main class="max-w-4xl w-full mx-auto px-6 py-10 space-y-8">
+    <section class="rounded-2xl bg-gradient-to-br from-slate-900 via-slate-900 to-amber-950/40 border border-amber-500/30 p-6 md:p-8 shadow-xl">
       <p class="text-sm uppercase tracking-widest text-amber-400 font-semibold mb-2">Plateforme Tournois &amp; Compétitions</p>
-      <h2 class="text-3xl md:text-5xl font-black leading-tight mb-4">
+      <h2 class="text-3xl md:text-5xl font-black leading-tight mb-3">
         COMPETE. DOMINATE. WIN.
       </h2>
-      <p class="text-slate-300 text-base md:text-lg max-w-2xl mb-6">
-        Bienvenue sur la plateforme officielle <strong class="text-white">EFOOTBALL LEAGUE</strong> dédiée aux tournois, classements et soumissions de matchs eFootball Mobile.
+      <p class="text-slate-300 text-base max-w-2xl mb-5">
+        Inscris-toi pour participer aux compétitions officielles <strong class="text-white">EFOOTBALL LEAGUE</strong>.
       </p>
       <div id="db-status" class="inline-flex items-center gap-2 text-sm px-4 py-2 rounded-lg bg-slate-800 border border-slate-700 text-slate-200">
         Connexion à la base de données en cours...
       </div>
     </section>
 
-    <section class="grid grid-cols-1 md:grid-cols-3 gap-4">
-      <div class="rounded-xl bg-slate-900 border border-slate-800 p-5">
-        <h3 class="font-bold text-amber-400 mb-1">Tournois &amp; Divisions</h3>
-        <p class="text-sm text-slate-400">Organisation des compétitions, poules et calendriers de matchs.</p>
+    <section class="rounded-2xl bg-slate-900 border border-slate-800 p-6 md:p-8 space-y-6">
+      <div>
+        <h3 class="text-xl font-black text-amber-400">Inscription des joueurs</h3>
+        <p class="text-sm text-slate-400">Enregistre ton profil compétitif directement dans la base EFOOTBALL LEAGUE.</p>
       </div>
-      <div class="rounded-xl bg-slate-900 border border-slate-800 p-5">
-        <h3 class="font-bold text-amber-400 mb-1">Classements en direct</h3>
-        <p class="text-sm text-slate-400">Suivi des points, victoires, buts et statistiques des joueurs.</p>
+
+      <form id="player-form" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1">Pseudo / Gamertag *</label>
+          <input id="pseudo" type="text" required placeholder="Ex: Darksoul" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-4 py-3 text-sm text-white focus:border-amber-400 focus:outline-none" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1">Équipe / Club eFootball *</label>
+          <input id="club_name" type="text" required placeholder="Ex: FC Barcelona / EFL XI" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-4 py-3 text-sm text-white focus:border-amber-400 focus:outline-none" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1">ID Joueur (optionnel)</label>
+          <input id="efootball_id" type="text" placeholder="Ex: 123-456-789" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-4 py-3 text-sm text-white focus:border-amber-400 focus:outline-none" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1">Ville (optionnel)</label>
+          <input id="city" type="text" placeholder="Ex: Ouagadougou" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-4 py-3 text-sm text-white focus:border-amber-400 focus:outline-none" />
+        </div>
+
+        <div class="md:col-span-2 flex items-center gap-3 pt-1">
+          <input id="smart_assist_off" type="checkbox" checked class="w-4 h-4 rounded accent-amber-400" />
+          <label for="smart_assist_off" class="text-sm text-slate-300">Je m'engage à jouer sans Smart Assist (Full Manual)</label>
+        </div>
+
+        <div class="md:col-span-2 pt-2">
+          <button id="submit-btn" type="submit" class="w-full md:w-auto px-6 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-sm uppercase tracking-wider transition">
+            Valider mon inscription
+          </button>
+        </div>
+      </form>
+
+      <div id="form-feedback" class="hidden text-sm px-4 py-3 rounded-xl border"></div>
+    </section>
+
+    <section class="rounded-2xl bg-slate-900 border border-slate-800 p-6 md:p-8 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-xl font-black text-white">Joueurs inscrits</h3>
+        <span id="players-count" class="text-xs font-bold px-3 py-1 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30">0 joueur</span>
       </div>
-      <div class="rounded-xl bg-slate-900 border border-slate-800 p-5">
-        <h3 class="font-bold text-amber-400 mb-1">Preuves &amp; Fair-Play</h3>
-        <p class="text-sm text-slate-400">Validation des scores et stockage des captures via Supabase.</p>
+      <div id="players-list" class="space-y-2 text-sm text-slate-300">
+        Chargement de la liste...
       </div>
     </section>
   </main>
@@ -55,17 +92,92 @@
   <script>
     const SUPABASE_URL = "https://rlcjmypxzauxfvezetha.supabase.co";
     const SUPABASE_ANON_KEY = "sb_publishable_BcurzqWZZ5UsWhMcwm5Xbg_AT3G4h3q";
-    const statusEl = document.getElementById("db-status");
 
-    try {
-      const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-      if (client) {
-        statusEl.textContent = "Supabase connecté — Prêt pour les tournois EFL";
-        statusEl.className = "inline-flex items-center gap-2 text-sm px-4 py-2 rounded-lg bg-emerald-950/60 border border-emerald-500/40 text-emerald-300";
-      }
-    } catch (err) {
-      statusEl.textContent = "Vérification de la configuration requise";
+    const statusEl = document.getElementById("db-status");
+    const formEl = document.getElementById("player-form");
+    const submitBtn = document.getElementById("submit-btn");
+    const feedbackEl = document.getElementById("form-feedback");
+    const playersListEl = document.getElementById("players-list");
+    const playersCountEl = document.getElementById("players-count");
+
+    const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    if (client) {
+      statusEl.textContent = "Supabase connecté — Prêt pour les tournois EFL";
+      statusEl.className = "inline-flex items-center gap-2 text-sm px-4 py-2 rounded-lg bg-emerald-950/60 border border-emerald-500/40 text-emerald-300";
     }
+
+    function showFeedback(message, isError = false) {
+      feedbackEl.textContent = message;
+      feedbackEl.className = isError
+        ? "text-sm px-4 py-3 rounded-xl border bg-rose-950/60 border-rose-500/40 text-rose-200"
+        : "text-sm px-4 py-3 rounded-xl border bg-emerald-950/60 border-emerald-500/40 text-emerald-200";
+    }
+
+    async function loadPlayers() {
+      const { data, error } = await client
+        .from("players")
+        .select("*")
+        .order("created_at", { ascending: false });
+
+      if (error) {
+        playersListEl.innerHTML = '<p class="text-rose-300">Impossible de charger la liste des joueurs. Vérifie la table <strong>players</strong> dans Supabase.</p>';
+        return;
+      }
+
+      const count = data ? data.length : 0;
+      playersCountEl.textContent = count + (count > 1 ? " joueurs" : " joueur");
+
+      if (!count) {
+        playersListEl.innerHTML = '<p class="text-slate-400">Aucun joueur inscrit pour le moment. Sois le premier !</p>';
+        return;
+      }
+
+      playersListEl.innerHTML = data.map((p) => `
+        <div class="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-slate-950 border border-slate-800 px-4 py-3">
+          <div>
+            <span class="font-bold text-white">${p.pseudo}</span>
+            <span class="text-amber-400 text-xs ml-2">• ${p.club_name}</span>
+            ${p.city ? `<span class="text-slate-400 text-xs ml-2">(${p.city})</span>` : ""}
+          </div>
+          <span class="text-xs px-2.5 py-1 rounded-full ${p.smart_assist_off ? "bg-emerald-500/15 text-emerald-300" : "bg-slate-800 text-slate-400"}">
+            ${p.smart_assist_off ? "Full Manual" : "Standard"}
+          </span>
+        </div>
+      `).join("");
+    }
+
+    formEl.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Enregistrement...";
+
+      const payload = {
+        pseudo: document.getElementById("pseudo").value.trim(),
+        club_name: document.getElementById("club_name").value.trim(),
+        efootball_id: document.getElementById("efootball_id").value.trim() || null,
+        city: document.getElementById("city").value.trim() || null,
+        smart_assist_off: document.getElementById("smart_assist_off").checked
+      };
+
+      const { error } = await client.from("players").insert([payload]);
+
+      submitBtn.disabled = false;
+      submitBtn.textContent = "Valider mon inscription";
+
+      if (error) {
+        showFeedback("Erreur lors de l'inscription : " + error.message, true);
+        return;
+      }
+
+      formEl.reset();
+      document.getElementById("smart_assist_off").checked = true;
+      showFeedback("Inscription enregistrée avec succès dans EFOOTBALL LEAGUE !");
+      loadPlayers();
+    });
+
+    loadPlayers();
   </script>
 </body>
-</html>
+  </html>
+  
