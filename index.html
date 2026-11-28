@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>EFOOTBALL LEAGUE — COMPETE. DOMINATE. WIN.</title>
+  <title>EFOOTBALL COMMUNAUTÉ — Inscris-toi et deviens champion.</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
@@ -11,101 +11,116 @@
   <header class="border-b border-amber-500/30 bg-slate-900/90 px-6 py-4 flex items-center justify-between">
     <div>
       <span class="text-xs font-bold tracking-widest uppercase text-amber-400">EFL • eFootball Mobile</span>
-      <h1 class="text-xl md:text-2xl font-black tracking-tight text-white">EFOOTBALL LEAGUE</h1>
+      <h1 class="text-xl md:text-2xl font-black tracking-tight text-white">EFOOTBALL COMMUNAUTÉ</h1>
     </div>
     <span class="text-xs font-semibold px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
       COMPETE. DOMINATE. WIN.
     </span>
   </header>
 
-  <main class="max-w-4xl w-full mx-auto px-6 py-10 space-y-8">
-    <section class="rounded-2xl bg-gradient-to-br from-slate-900 via-slate-900 to-amber-950/40 border border-amber-500/30 p-6 md:p-8 shadow-xl">
-      <p class="text-sm uppercase tracking-widest text-amber-400 font-semibold mb-2">Plateforme Tournois &amp; Compétitions</p>
-      <h2 class="text-3xl md:text-5xl font-black leading-tight mb-3">
-        COMPETE. DOMINATE. WIN.
-      </h2>
-      <p class="text-slate-300 text-base max-w-2xl mb-5">
-        Inscris-toi pour participer aux compétitions officielles <strong class="text-white">EFOOTBALL LEAGUE</strong>.
-      </p>
-      <div id="db-status" class="inline-flex items-center gap-2 text-sm px-4 py-2 rounded-lg bg-slate-800 border border-slate-700 text-slate-200">
-        Connexion à la base de données en cours...
-      </div>
-    </section>
-
-    <section class="rounded-2xl bg-slate-900 border border-slate-800 p-6 md:p-8 space-y-6">
-      <div>
-        <h3 class="text-xl font-black text-amber-400">Inscription des joueurs</h3>
-        <p class="text-sm text-slate-400">Enregistre ton profil compétitif directement dans la base EFOOTBALL LEAGUE.</p>
+  <main class="max-w-2xl w-full mx-auto px-6 py-10 space-y-8">
+    <section class="rounded-2xl bg-gradient-to-br from-slate-900 via-slate-900 to-amber-950/40 border border-amber-500/30 p-6 md:p-8 shadow-xl space-y-6">
+      <div class="text-center space-y-2">
+        <h2 class="text-3xl md:text-4xl font-black tracking-tight text-amber-400">
+          EFOOTBALL COMMUNAUTÉ.
+        </h2>
+        <p class="text-slate-200 text-base md:text-lg font-medium">
+          Inscris-toi et deviens champion.
+        </p>
       </div>
 
-      <form id="player-form" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <form id="register-form" class="space-y-4">
         <div>
-          <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1">Pseudo / Gamertag *</label>
-          <input id="pseudo" type="text" required placeholder="Ex: Darksoul" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-4 py-3 text-sm text-white focus:border-amber-400 focus:outline-none" />
+          <label for="full_name" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">
+            Nom complet *
+          </label>
+          <input id="full_name" type="text" required placeholder="Ex: Yacouba Coulibaly"
+            class="w-full rounded-xl bg-slate-950 border border-slate-700 px-4 py-3 text-sm text-white focus:border-amber-400 focus:outline-none" />
         </div>
 
-        <div>
-          <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1">Équipe / Club eFootball *</label>
-          <input id="club_name" type="text" required placeholder="Ex: FC Barcelona / EFL XI" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-4 py-3 text-sm text-white focus:border-amber-400 focus:outline-none" />
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <label for="gender" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">
+              Sexe *
+            </label>
+            <select id="gender" required
+              class="w-full rounded-xl bg-slate-950 border border-slate-700 px-4 py-3 text-sm text-white focus:border-amber-400 focus:outline-none">
+              <option value="" disabled selected>Choisir...</option>
+              <option value="Homme">Homme</option>
+              <option value="Femme">Femme</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="efootball_pseudo" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">
+              Pseudo eFootball *
+            </label>
+            <input id="efootball_pseudo" type="text" required placeholder="Ex: Darksoul"
+              class="w-full rounded-xl bg-slate-950 border border-slate-700 px-4 py-3 text-sm text-white focus:border-amber-400 focus:outline-none" />
+          </div>
         </div>
 
-        <div>
-          <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1">ID Joueur (optionnel)</label>
-          <input id="efootball_id" type="text" placeholder="Ex: 123-456-789" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-4 py-3 text-sm text-white focus:border-amber-400 focus:outline-none" />
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <label for="country" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">
+              Pays *
+            </label>
+            <input id="country" type="text" required placeholder="Ex: Burkina Faso"
+              class="w-full rounded-xl bg-slate-950 border border-slate-700 px-4 py-3 text-sm text-white focus:border-amber-400 focus:outline-none" />
+          </div>
+
+          <div>
+            <label for="whatsapp_number" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">
+              Numéro WhatsApp *
+            </label>
+            <input id="whatsapp_number" type="tel" required placeholder="Ex: +226 70 00 00 00"
+              class="w-full rounded-xl bg-slate-950 border border-slate-700 px-4 py-3 text-sm text-white focus:border-amber-400 focus:outline-none" />
+          </div>
         </div>
 
-        <div>
-          <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1">Ville (optionnel)</label>
-          <input id="city" type="text" placeholder="Ex: Ouagadougou" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-4 py-3 text-sm text-white focus:border-amber-400 focus:outline-none" />
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <label for="password" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">
+              Mot de passe *
+            </label>
+            <input id="password" type="password" required minlength="6" placeholder="6 caractères minimum"
+              class="w-full rounded-xl bg-slate-950 border border-slate-700 px-4 py-3 text-sm text-white focus:border-amber-400 focus:outline-none" />
+          </div>
+
+          <div>
+            <label for="confirm_password" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">
+              Confirmer mot de passe *
+            </label>
+            <input id="confirm_password" type="password" required minlength="6" placeholder="Répéter le mot de passe"
+              class="w-full rounded-xl bg-slate-950 border border-slate-700 px-4 py-3 text-sm text-white focus:border-amber-400 focus:outline-none" />
+          </div>
         </div>
 
-        <div class="md:col-span-2 flex items-center gap-3 pt-1">
-          <input id="smart_assist_off" type="checkbox" checked class="w-4 h-4 rounded accent-amber-400" />
-          <label for="smart_assist_off" class="text-sm text-slate-300">Je m'engage à jouer sans Smart Assist (Full Manual)</label>
-        </div>
-
-        <div class="md:col-span-2 pt-2">
-          <button id="submit-btn" type="submit" class="w-full md:w-auto px-6 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-sm uppercase tracking-wider transition">
-            Valider mon inscription
+        <div class="pt-3">
+          <button id="submit-btn" type="submit"
+            class="w-full px-6 py-3.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-sm uppercase tracking-wider transition shadow-lg">
+            ENTER THE communauté
           </button>
         </div>
       </form>
 
       <div id="form-feedback" class="hidden text-sm px-4 py-3 rounded-xl border"></div>
     </section>
-
-    <section class="rounded-2xl bg-slate-900 border border-slate-800 p-6 md:p-8 space-y-4">
-      <div class="flex items-center justify-between">
-        <h3 class="text-xl font-black text-white">Joueurs inscrits</h3>
-        <span id="players-count" class="text-xs font-bold px-3 py-1 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30">0 joueur</span>
-      </div>
-      <div id="players-list" class="space-y-2 text-sm text-slate-300">
-        Chargement de la liste...
-      </div>
-    </section>
   </main>
 
   <footer class="border-t border-slate-800 px-6 py-4 text-center text-xs text-slate-500">
-    EFOOTBALL LEAGUE — COMPETE. DOMINATE. WIN.
+    EFOOTBALL COMMUNAUTÉ — COMPETE. DOMINATE. WIN.
   </footer>
 
   <script>
     const SUPABASE_URL = "https://rlcjmypxzauxfvezetha.supabase.co";
     const SUPABASE_ANON_KEY = "sb_publishable_BcurzqWZZ5UsWhMcwm5Xbg_AT3G4h3q";
 
-    const statusEl = document.getElementById("db-status");
-    const formEl = document.getElementById("player-form");
-    const submitBtn = document.getElementById("submit-btn");
-    const feedbackEl = document.getElementById("form-feedback");
-    const playersListEl = document.getElementById("players-list");
-    const playersCountEl = document.getElementById("players-count");
-
     const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-    if (client) {
-      statusEl.textContent = "Supabase connecté — Prêt pour les tournois EFL";
-      statusEl.className = "inline-flex items-center gap-2 text-sm px-4 py-2 rounded-lg bg-emerald-950/60 border border-emerald-500/40 text-emerald-300";
-    }
+    const formEl = document.getElementById("register-form");
+    const submitBtn = document.getElementById("submit-btn");
+    const feedbackEl = document.getElementById("form-feedback");
 
     function showFeedback(message, isError = false) {
       feedbackEl.textContent = message;
@@ -114,70 +129,78 @@
         : "text-sm px-4 py-3 rounded-xl border bg-emerald-950/60 border-emerald-500/40 text-emerald-200";
     }
 
-    async function loadPlayers() {
-      const { data, error } = await client
-        .from("players")
-        .select("*")
-        .order("created_at", { ascending: false });
-
-      if (error) {
-        playersListEl.innerHTML = '<p class="text-rose-300">Impossible de charger la liste des joueurs. Vérifie la table <strong>players</strong> dans Supabase.</p>';
-        return;
-      }
-
-      const count = data ? data.length : 0;
-      playersCountEl.textContent = count + (count > 1 ? " joueurs" : " joueur");
-
-      if (!count) {
-        playersListEl.innerHTML = '<p class="text-slate-400">Aucun joueur inscrit pour le moment. Sois le premier !</p>';
-        return;
-      }
-
-      playersListEl.innerHTML = data.map((p) => `
-        <div class="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-slate-950 border border-slate-800 px-4 py-3">
-          <div>
-            <span class="font-bold text-white">${p.pseudo}</span>
-            <span class="text-amber-400 text-xs ml-2">• ${p.club_name}</span>
-            ${p.city ? `<span class="text-slate-400 text-xs ml-2">(${p.city})</span>` : ""}
-          </div>
-          <span class="text-xs px-2.5 py-1 rounded-full ${p.smart_assist_off ? "bg-emerald-500/15 text-emerald-300" : "bg-slate-800 text-slate-400"}">
-            ${p.smart_assist_off ? "Full Manual" : "Standard"}
-          </span>
-        </div>
-      `).join("");
-    }
-
     formEl.addEventListener("submit", async (e) => {
       e.preventDefault();
-      submitBtn.disabled = true;
-      submitBtn.textContent = "Enregistrement...";
 
-      const payload = {
-        pseudo: document.getElementById("pseudo").value.trim(),
-        club_name: document.getElementById("club_name").value.trim(),
-        efootball_id: document.getElementById("efootball_id").value.trim() || null,
-        city: document.getElementById("city").value.trim() || null,
-        smart_assist_off: document.getElementById("smart_assist_off").checked
-      };
+      const fullName = document.getElementById("full_name").value.trim();
+      const gender = document.getElementById("gender").value;
+      const efootballPseudo = document.getElementById("efootball_pseudo").value.trim();
+      const country = document.getElementById("country").value.trim();
+      const whatsappRaw = document.getElementById("whatsapp_number").value.trim();
+      const password = document.getElementById("password").value;
+      const confirmPassword = document.getElementById("confirm_password").value;
 
-      const { error } = await client.from("players").insert([payload]);
-
-      submitBtn.disabled = false;
-      submitBtn.textContent = "Valider mon inscription";
-
-      if (error) {
-        showFeedback("Erreur lors de l'inscription : " + error.message, true);
+      if (password !== confirmPassword) {
+        showFeedback("Les deux mots de passe ne correspondent pas.", true);
         return;
       }
 
-      formEl.reset();
-      document.getElementById("smart_assist_off").checked = true;
-      showFeedback("Inscription enregistrée avec succès dans EFOOTBALL LEAGUE !");
-      loadPlayers();
-    });
+      const cleanDigits = whatsappRaw.replace(/\D/g, "");
+      if (cleanDigits.length < 6) {
+        showFeedback("Entre un numéro WhatsApp valide.", true);
+        return;
+      }
 
-    loadPlayers();
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Inscription en cours...";
+
+      const authEmail = `${cleanDigits}@efl-community.app`;
+
+      const { data: authData, error: authError } = await client.auth.signUp({
+        email: authEmail,
+        password: password,
+        options: {
+          data: {
+            full_name: fullName,
+            efootball_pseudo: efootballPseudo,
+            whatsapp_number: whatsappRaw
+          }
+        }
+      });
+
+      if (authError) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "ENTER THE communauté";
+        showFeedback("Erreur lors de la création du compte : " + authError.message, true);
+        return;
+      }
+
+      if (authData?.user) {
+        const { error: profileError } = await client.from("profiles").insert([
+          {
+            id: authData.user.id,
+            full_name: fullName,
+            gender: gender,
+            efootball_pseudo: efootballPseudo,
+            country: country,
+            whatsapp_number: whatsappRaw
+          }
+        ]);
+
+        if (profileError) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = "ENTER THE communauté";
+          showFeedback("Compte créé, mais erreur profil : " + profileError.message, true);
+          return;
+        }
+      }
+
+      submitBtn.disabled = false;
+      submitBtn.textContent = "ENTER THE communauté";
+      formEl.reset();
+      showFeedback("Bienvenue dans EFOOTBALL COMMUNAUTÉ, " + efootballPseudo + " ! Ton inscription est validée.");
+    });
   </script>
 </body>
-  </html>
+              </html>
   
