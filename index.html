@@ -1,290 +1,126 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>EFOOTBALL LEAGUE — COMPETE. DOMINATE. WIN.</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EFOOTBALL LEAGUE</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body class="bg-slate-950 text-white min-h-screen flex flex-col justify-between">
-  <header class="border-b border-amber-500/30 bg-slate-900 px-4 md:px-6 py-3.5">
+  <header class="border-b border-amber-500/30 bg-slate-900 px-4 py-3">
     <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-3">
       <div>
-        <span class="text-[10px] font-bold tracking-widest uppercase text-amber-400 block">EFL • eFootball Mobile</span>
-        <h1 class="text-lg md:text-xl font-black tracking-tight text-white">EFOOTBALL LEAGUE</h1>
+        <span class="text-xs font-bold uppercase text-amber-400 block">EFL</span>
+        <h1 class="text-lg font-black text-white">EFOOTBALL LEAGUE</h1>
       </div>
-
-      <nav id="main-nav" class="flex flex-wrap items-center gap-1.5 md:gap-2 text-xs font-bold">
-        <button type="button" id="btn-accueil" onclick="openSection('accueil')"
-          class="px-3 py-2 rounded-lg bg-amber-400 text-slate-950">
-          Accueil
-        </button>
-        <button type="button" id="btn-tournois" onclick="openSection('tournois')"
-          class="px-3 py-2 rounded-lg bg-slate-800 text-slate-300">
-          Tournois
-        </button>
-        <button type="button" id="btn-classement" onclick="openSection('classement')"
-          class="px-3 py-2 rounded-lg bg-slate-800 text-slate-300">
-          Classement
-        </button>
-        <button type="button" id="btn-reglement" onclick="openSection('reglement')"
-          class="px-3 py-2 rounded-lg bg-slate-800 text-slate-300">
-          Règlement
-        </button>
-        <button type="button" id="btn-inscription" onclick="openSection('inscription')"
-          class="px-3.5 py-2 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">
-          Rejoindre
-        </button>
+      <nav id="main-nav" class="flex flex-wrap items-center gap-1.5 text-xs font-bold">
+        <button type="button" id="btn-accueil" onclick="openSection('accueil')" class="px-3 py-2 rounded-lg bg-amber-400 text-slate-950">Accueil</button>
+        <button type="button" id="btn-tournois" onclick="openSection('tournois')" class="px-3 py-2 rounded-lg bg-slate-800 text-slate-300">Tournois</button>
+        <button type="button" id="btn-classement" onclick="openSection('classement')" class="px-3 py-2 rounded-lg bg-slate-800 text-slate-300">Classement</button>
+        <button type="button" id="btn-reglement" onclick="openSection('reglement')" class="px-3 py-2 rounded-lg bg-slate-800 text-slate-300">Règlement</button>
+        <button type="button" id="btn-inscription" onclick="openSection('inscription')" class="px-3 py-2 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">Rejoindre</button>
       </nav>
     </div>
   </header>
 
-  <main class="max-w-5xl w-full mx-auto px-4 md:px-6 py-8 space-y-8 flex-1">
-
-    <!-- SECTION ACCUEIL -->
-    <section id="sec-accueil" style="display: block;" class="space-y-8">
-      <div class="rounded-2xl bg-gradient-to-br from-slate-900 via-slate-900 to-amber-950/40 border border-amber-500/30 p-6 md:p-10 shadow-xl space-y-5">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <span class="text-xs uppercase tracking-widest text-amber-400 font-bold">Plateforme Officielle eFootball Mobile</span>
-          <span id="db-status" class="text-xs px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300">
-            Plateforme prête
-          </span>
-        </div>
-
-        <h2 class="text-3xl md:text-5xl font-black leading-tight">
-          COMPETE. DOMINATE. WIN.
-        </h2>
-        <p class="text-slate-300 text-sm md:text-base max-w-2xl leading-relaxed">
-          Découvre l'arène compétitive <strong class="text-white">EFOOTBALL LEAGUE</strong> : ligues structurées par divisions, tournois à élimination directe, classements automatisés et duels 100 % fair-play sans Smart Assist.
-        </p>
-
-        <div class="flex flex-wrap gap-3 pt-2">
-          <button type="button" onclick="openSection('inscription')"
-            class="px-6 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs md:text-sm uppercase tracking-wider shadow-lg">
-            Intégrer la communauté
-          </button>
-          <button type="button" onclick="openSection('tournois')"
-            class="px-5 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs md:text-sm border border-slate-700">
-            Explorer les tournois
-          </button>
+  <main class="max-w-5xl w-full mx-auto px-4 py-8 space-y-8 flex-1">
+    <section id="sec-accueil" style="display: block;" class="space-y-6">
+      <div class="rounded-2xl bg-slate-900 border border-amber-500/30 p-6 space-y-4">
+        <span class="text-xs uppercase text-amber-400 font-bold">eFootball Mobile</span>
+        <h2 class="text-3xl font-black">COMPETE. DOMINATE. WIN.</h2>
+        <p class="text-slate-300 text-sm">Ligues structurées, tournois et classements automatisés sans Smart Assist.</p>
+        <div class="flex flex-wrap gap-3">
+          <button type="button" onclick="openSection('inscription')" class="px-5 py-3 rounded-xl bg-amber-400 text-slate-950 font-black text-xs uppercase">Intégrer la communauté</button>
+          <button type="button" onclick="openSection('tournois')" class="px-5 py-3 rounded-xl bg-slate-800 text-white font-bold text-xs">Explorer les tournois</button>
         </div>
       </div>
 
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
+      <div class="grid grid-cols-2 gap-3">
         <div class="rounded-xl bg-slate-900 border border-slate-800 p-4">
-          <p class="text-xs text-slate-400 uppercase font-semibold">Membres actifs</p>
+          <p class="text-xs text-slate-400 uppercase">Membres actifs</p>
           <p id="stat-members" class="text-2xl font-black text-amber-400 mt-1">0</p>
         </div>
         <div class="rounded-xl bg-slate-900 border border-slate-800 p-4">
-          <p class="text-xs text-slate-400 uppercase font-semibold">Mode de jeu</p>
-          <p class="text-lg md:text-xl font-black text-emerald-400 mt-1">Full Manual</p>
-        </div>
-        <div class="rounded-xl bg-slate-900 border border-slate-800 p-4">
-          <p class="text-xs text-slate-400 uppercase font-semibold">Formats</p>
-          <p class="text-lg md:text-xl font-black text-white mt-1">Ligues &amp; Coupes</p>
-        </div>
-        <div class="rounded-xl bg-slate-900 border border-slate-800 p-4">
-          <p class="text-xs text-slate-400 uppercase font-semibold">Preuves Matchs</p>
-          <p class="text-lg md:text-xl font-black text-white mt-1">Captures vérifiées</p>
-        </div>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <button type="button" onclick="openSection('tournois')" class="text-left rounded-2xl bg-slate-900 border border-slate-800 p-5 space-y-2">
-          <span class="text-xs font-bold uppercase tracking-wider text-amber-400 block">01 • Compétitions</span>
-          <h3 class="text-lg font-black text-white">Tournois &amp; Divisions</h3>
-          <p class="text-xs text-slate-400 leading-relaxed">
-            Consulte les ligues ouvertes, les places disponibles et les calendriers de journées avant de t'inscrire.
-          </p>
-        </button>
-
-        <button type="button" onclick="openSection('classement')" class="text-left rounded-2xl bg-slate-900 border border-slate-800 p-5 space-y-2">
-          <span class="text-xs font-bold uppercase tracking-wider text-amber-400 block">02 • Performances</span>
-          <h3 class="text-lg font-black text-white">Classements &amp; Membres</h3>
-          <p class="text-xs text-slate-400 leading-relaxed">
-            Visualise les tableaux de points, la différence de buts et la liste des joueurs déjà inscrits dans la communauté.
-          </p>
-        </button>
-
-        <button type="button" onclick="openSection('reglement')" class="text-left rounded-2xl bg-slate-900 border border-slate-800 p-5 space-y-2">
-          <span class="text-xs font-bold uppercase tracking-wider text-amber-400 block">03 • Fair-Play</span>
-          <h3 class="text-lg font-black text-white">Charte &amp; Règlement</h3>
-          <p class="text-xs text-slate-400 leading-relaxed">
-            Smart Assist interdit, délais de match, validation par capture d'écran : découvre nos règles officielles.
-          </p>
-        </button>
-      </div>
-  </section>
-      <!-- SECTION TOURNOIS -->
-    <section id="sec-tournois" style="display: none;" class="space-y-6">
-      <div class="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h2 class="text-2xl font-black text-amber-400">Tournois &amp; Divisions EFL</h2>
-          <p class="text-sm text-slate-400">Aperçu des compétitions organisées sur la plateforme.</p>
-        </div>
-        <button type="button" onclick="openSection('inscription')"
-          class="px-4 py-2.5 rounded-xl bg-amber-400 text-slate-950 font-black text-xs uppercase tracking-wider">
-          Créer un compte pour participer
-        </button>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div class="rounded-2xl bg-slate-900 border border-amber-500/30 p-5 space-y-3">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Inscriptions ouvertes</span>
-            <span class="text-xs text-slate-400">Format Championnat</span>
-          </div>
-          <h3 class="text-lg font-black text-white">EFL Division 1 — Saison Inaugurale</h3>
-          <p class="text-xs text-slate-300 leading-relaxed">
-            Affrontements aller-retour entre les meilleurs joueurs de la communauté. Matchs de 10 min, forme aléatoire, Smart Assist désactivé.
-          </p>
-          <div class="pt-2 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
-            <span>Places : 20 joueurs</span>
-            <button type="button" onclick="openSection('inscription')" class="text-amber-400 font-bold">S'inscrire →</button>
-          </div>
-        </div>
-
-        <div class="rounded-2xl bg-slate-900 border border-slate-800 p-5 space-y-3">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30">Bientôt disponible</span>
-            <span class="text-xs text-slate-400">Élimination directe</span>
-          </div>
-          <h3 class="text-lg font-black text-white">EFL Super Cup Weekend</h3>
-          <p class="text-xs text-slate-300 leading-relaxed">
-            Tournoi rapide sur un week-end réservé aux membres enregistrés d'EFOOTBALL COMMUNAUTÉ. Prolongations et tirs au but activés.
-          </p>
-          <div class="pt-2 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
-            <span>Places : 32 joueurs</span>
-            <button type="button" onclick="openSection('inscription')" class="text-amber-400 font-bold">Réserver ma place →</button>
-          </div>
+          <p class="text-xs text-slate-400 uppercase">Mode de jeu</p>
+          <p class="text-lg font-black text-emerald-400 mt-1">Full Manual</p>
         </div>
       </div>
     </section>
 
-    <!-- SECTION CLASSEMENT -->
-    <section id="sec-classement" style="display: none;" class="space-y-6">
-      <div class="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h2 class="text-2xl font-black text-amber-400">Classement &amp; Joueurs inscrits</h2>
-          <p class="text-sm text-slate-400">Découvre les membres déjà présents dans l'arène EFL.</p>
-        </div>
-        <button type="button" onclick="openSection('inscription')"
-          class="px-4 py-2.5 rounded-xl bg-amber-400 text-slate-950 font-black text-xs uppercase tracking-wider">
-          Rejoindre le classement
-        </button>
-      </div>
-
-      <div class="rounded-2xl bg-slate-900 border border-slate-800 p-5 space-y-4">
-        <div class="flex items-center justify-between">
-          <h3 class="text-base font-black text-white">Membres officiels enregistrés</h3>
-          <span id="members-badge" class="text-xs font-bold px-3 py-1 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30">0 membre</span>
-        </div>
-        <div id="members-list" class="space-y-2 text-sm text-slate-300">
-          Aucun membre inscrit pour l'instant. Sois le premier à rejoindre la communauté !
-        </div>
+    <section id="sec-tournois" style="display: none;" class="space-y-4">
+      <h2 class="text-2xl font-black text-amber-400">Tournois &amp; Divisions EFL</h2>
+      <div class="rounded-2xl bg-slate-900 border border-amber-500/30 p-5 space-y-2">
+        <span class="text-xs font-bold text-emerald-300">Inscriptions ouvertes</span>
+        <h3 class="text-lg font-black text-white">EFL Division 1</h3>
+        <p class="text-xs text-slate-300">Matchs aller-retour, forme aléatoire, Smart Assist désactivé.</p>
       </div>
     </section>
 
-    <!-- SECTION RÈGLEMENT -->
-    <section id="sec-reglement" style="display: none;" class="space-y-6">
-      <div class="rounded-2xl bg-slate-900 border border-slate-800 p-6 md:p-8 space-y-5">
-        <h2 class="text-2xl font-black text-amber-400">Règlement Officiel EFOOTBALL LEAGUE</h2>
-        <div class="space-y-4 text-sm text-slate-300">
-          <div class="p-4 rounded-xl bg-slate-950 border border-slate-800">
-            <h3 class="font-bold text-white mb-1">1. Interdiction stricte du Smart Assist</h3>
-            <p class="text-xs text-slate-400">Tous les matchs officiels se jouent en mode manuel (Smart Assist désactivé) afin de garantir l'équité et le vrai niveau technique.</p>
-          </div>
-          <div class="p-4 rounded-xl bg-slate-950 border border-slate-800">
-            <h3 class="font-bold text-white mb-1">2. Validation des scores par capture d'écran</h3>
-            <p class="text-xs text-slate-400">À la fin de chaque rencontre, les joueurs soumettent la capture du score final et des statistiques pour mise à jour officielle du classement.</p>
-          </div>
-          <div class="p-4 rounded-xl bg-slate-950 border border-slate-800">
-            <h3 class="font-bold text-white mb-1">3. Respect des délais &amp; communication WhatsApp</h3>
-            <p class="text-xs text-slate-400">Les rencontres doivent être disputées dans le créneau fixé par l'organisateur. Le numéro WhatsApp renseigné à l'inscription facilite la prise de contact entre adversaires.</p>
-          </div>
-        </div>
-        <div class="pt-2">
-          <button type="button" onclick="openSection('inscription')"
-            class="px-6 py-3 rounded-xl bg-amber-400 text-slate-950 font-black text-xs uppercase tracking-wider">
-            J'accepte les règles — Créer mon compte
-          </button>
-        </div>
+    <section id="sec-classement" style="display: none;" class="space-y-4">
+      <div class="flex items-center justify-between">
+        <h2 class="text-2xl font-black text-amber-400">Membres inscrits</h2>
+        <span id="members-badge" class="text-xs font-bold px-3 py-1 rounded-full bg-amber-500/15 text-amber-300">0 membre</span>
+      </div>
+      <div id="members-list" class="space-y-2 text-sm text-slate-300">
+        Aucun membre inscrit pour l'instant.
       </div>
     </section>
-            <!-- SECTION INSCRIPTION -->
+
+    <section id="sec-reglement" style="display: none;" class="space-y-4">
+      <div class="rounded-2xl bg-slate-900 border border-slate-800 p-6 space-y-3">
+        <h2 class="text-2xl font-black text-amber-400">Règlement Officiel</h2>
+        <p class="text-xs text-slate-300">1. Smart Assist strictement interdit.</p>
+        <p class="text-xs text-slate-300">2. Validation des scores par capture d'écran.</p>
+        <p class="text-xs text-slate-300">3. Respect des créneaux et contact via WhatsApp.</p>
+      </div>
+    </section>
+
     <section id="sec-inscription" style="display: none;">
-      <div class="max-w-2xl mx-auto rounded-2xl bg-gradient-to-br from-slate-900 via-slate-900 to-amber-950/40 border border-amber-500/30 p-6 md:p-8 shadow-xl space-y-6">
-        <div class="text-center space-y-2">
-          <h2 class="text-3xl md:text-4xl font-black tracking-tight text-amber-400">
-            EFOOTBALL COMMUNAUTÉ.
-          </h2>
-          <p class="text-slate-200 text-base md:text-lg font-medium">
-            Inscris-toi et deviens champion.
-          </p>
+      <div class="max-w-xl mx-auto rounded-2xl bg-slate-900 border border-amber-500/30 p-6 space-y-5">
+        <div class="text-center space-y-1">
+          <h2 class="text-2xl font-black text-amber-400">EFOOTBALL COMMUNAUTÉ.</h2>
+          <p class="text-slate-200 text-sm">Inscris-toi et deviens champion.</p>
         </div>
 
         <form id="register-form" class="space-y-4">
           <div>
-            <label for="full_name" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">
-              Nom complet *
-            </label>
-            <input id="full_name" type="text" required placeholder="Ex: Moussa Diarra"
-              class="w-full rounded-xl bg-slate-950 border border-slate-700 px-4 py-3 text-sm text-white focus:border-amber-400 focus:outline-none" />
+            <label for="full_name" class="block text-xs font-bold uppercase text-slate-300 mb-1">Nom complet *</label>
+            <input id="full_name" type="text" required placeholder="Ex: Moussa Diarra" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-4 py-3 text-sm text-white">
           </div>
 
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div>
-              <label for="gender" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">
-                Sexe *
-              </label>
-              <select id="gender" required
-                class="w-full rounded-xl bg-slate-950 border border-slate-700 px-4 py-3 text-sm text-white focus:border-amber-400 focus:outline-none">
-                <option value="" disabled selected>Ex: Homme ou Femme</option>
-                <option value="Homme">Homme</option>
-                <option value="Femme">Femme</option>
-              </select>
-            </div>
-
-            <div>
-              <label for="efootball_pseudo" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">
-                Pseudo eFootball *
-              </label>
-              <input id="efootball_pseudo" type="text" required placeholder="Ex: Striker_99"
-                class="w-full rounded-xl bg-slate-950 border border-slate-700 px-4 py-3 text-sm text-white focus:border-amber-400 focus:outline-none" />
-            </div>
+          <div>
+            <label for="gender" class="block text-xs font-bold uppercase text-slate-300 mb-1">Sexe *</label>
+            <select id="gender" required class="w-full rounded-xl bg-slate-950 border border-slate-700 px-4 py-3 text-sm text-white">
+              <option value="" disabled selected>Ex: Homme ou Femme</option>
+              <option value="Homme">Homme</option>
+              <option value="Femme">Femme</option>
+            </select>
           </div>
 
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div>
-              <label for="country" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">
-                Pays *
-              </label>
-              <input id="country" type="text" required placeholder="Ex: Côte d'Ivoire"
-                class="w-full rounded-xl bg-slate-950 border border-slate-700 px-4 py-3 text-sm text-white focus:border-amber-400 focus:outline-none" />
-            </div>
-
-            <div>
-              <label for="whatsapp_number" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">
-                Numéro WhatsApp *
-              </label>
-              <input id="whatsapp_number" type="tel" required placeholder="Ex: +225 07 00 00 00 00"
-                class="w-full rounded-xl bg-slate-950 border border-slate-700 px-4 py-3 text-sm text-white focus:border-amber-400 focus:outline-none" />
-            </div>
+          <div>
+            <label for="efootball_pseudo" class="block text-xs font-bold uppercase text-slate-300 mb-1">Pseudo eFootball *</label>
+            <input id="efootball_pseudo" type="text" required placeholder="Ex: Striker_99" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-4 py-3 text-sm text-white">
           </div>
 
-          <div class="pt-3">
-            <button id="submit-btn" type="submit"
-              class="w-full px-6 py-3.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-sm uppercase tracking-wider shadow-lg">
-              ENTER THE communauté
-            </button>
+          <div>
+            <label for="country" class="block text-xs font-bold uppercase text-slate-300 mb-1">Pays *</label>
+            <input id="country" type="text" required placeholder="Ex: Côte d'Ivoire" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-4 py-3 text-sm text-white">
           </div>
+
+          <div>
+            <label for="whatsapp_number" class="block text-xs font-bold uppercase text-slate-300 mb-1">Numéro WhatsApp *</label>
+            <input id="whatsapp_number" type="tel" required placeholder="Ex: +225 07 00 00 00 00" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-4 py-3 text-sm text-white">
+          </div>
+
+          <button id="submit-btn" type="submit" class="w-full px-6 py-3.5 rounded-xl bg-amber-400 text-slate-950 font-black text-sm uppercase">
+            ENTER THE communauté
+          </button>
         </form>
 
         <div id="form-feedback" style="display: none;" class="text-sm px-4 py-3 rounded-xl border"></div>
       </div>
     </section>
-    
   </main>
 
   <footer class="border-t border-slate-800 px-6 py-4 text-center text-xs text-slate-500">
@@ -293,6 +129,22 @@
 
   <script>
     var SECTIONS = ["accueil", "tournois", "classement", "reglement", "inscription"];
+
+    function openSection(name) {
+      for (var i = 0; i < SECTIONS.length; i++) {
+        var key = SECTIONS[i];
+        var sec = document.getElementById("sec-" + key);
+        var btn = document.getElementById("btn-" + key);
+        if (sec) sec.style.display = (key === name) ? "block" : "none";
+        if (btn) {
+          btn.className = (key === name)
+            ? "px-3 py-2 rounded-lg bg-amber-400 text-slate-950"
+            : "px-3 py-2 rounded-lg bg-slate-800 text-slate-300";
+        }
+      }
+      window.scrollTo(0, 0);
+    }
+
     (function () {
       var SUPABASE_URL = "https://rlcjmypxzauxfvezetha.supabase.co";
       var SUPABASE_ANON_KEY = "sb_publishable_BcurzqWZZ5UsWhMcwm5Xbg_AT3G4h3q";
@@ -331,10 +183,7 @@
             if (rows.length > 0 && membersListEl) {
               membersListEl.innerHTML = rows.map(function (m, idx) {
                 return '<div class="flex items-center justify-between rounded-xl bg-slate-950 border border-slate-800 px-4 py-3">' +
-                  '<div class="flex items-center gap-3">' +
-                  '<span class="text-xs font-black text-amber-400">#' + (idx + 1) + '</span>' +
-                  '<span class="font-bold text-white">' + m.efootball_pseudo + '</span>' +
-                  '</div>' +
+                  '<span class="font-bold text-white">#' + (idx + 1) + ' ' + m.efootball_pseudo + '</span>' +
                   '<span class="text-xs text-slate-400">' + m.country + '</span>' +
                   '</div>';
               }).join("");
@@ -377,7 +226,7 @@
             }
 
             formEl.reset();
-            showFeedback("Bienvenue dans EFOOTBALL COMMUNAUTÉ, " + efootballPseudo + " ! Ton inscription est validée.");
+            showFeedback("Bienvenue dans EFOOTBALL COMMUNAUTÉ, " + efootballPseudo + " !");
             loadMembersPreview();
           });
         });
@@ -385,9 +234,7 @@
 
       loadMembersPreview();
     })();
-                  
-    
   </script>
 </body>
   </html>
-  
+              
