@@ -115,9 +115,8 @@
           </p>
         </button>
       </div>
-    </section>
-
-    <!-- SECTION TOURNOIS -->
+  </section>
+      <!-- SECTION TOURNOIS -->
     <section id="sec-tournois" style="display: none;" class="space-y-6">
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div>
@@ -213,8 +212,7 @@
         </div>
       </div>
     </section>
-
-    <!-- SECTION INSCRIPTION -->
+        <!-- SECTION INSCRIPTION -->
     <section id="sec-inscription" style="display: none;">
       <div class="max-w-2xl mx-auto rounded-2xl bg-gradient-to-br from-slate-900 via-slate-900 to-amber-950/40 border border-amber-500/30 p-6 md:p-8 shadow-xl space-y-6">
         <div class="text-center space-y-2">
@@ -345,5 +343,129 @@
 
       var client = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
       var statMembersEl = document.getElementById("stat-members");
-      var membersBadgeEl =
-          
+      var membersBadgeEl = document.getElementById("members-badge");
+      var membersListEl = document.getElementById("members-list");
+      var formEl = document.getElementById("register-form");
+      var submitBtn = document.getElementById("submit-btn");
+      var feedbackEl = document.getElementById("form-feedback");
+
+      function showFeedback(message, isError) {
+        if (!feedbackEl) return;
+        feedbackEl.style.display = "block";
+        feedbackEl.textContent = message;
+        feedbackEl.className = isError
+          ? "text-sm px-4 py-3 rounded-xl border bg-rose-950/60 border-rose-500/40 text-rose-200"
+          : "text-sm px-4 py-3 rounded-xl border bg-emerald-950/60 border-emerald-500/40 text-emerald-200";
+      }
+
+      function loadMembersPreview() {
+        client
+          .from("profiles")
+          .select("efootball_pseudo, country, created_at")
+          .order("created_at", { ascending: false })
+          .then(function (res) {
+            if (res.error) return;
+            var rows = res.data || [];
+            if (statMembersEl) statMembersEl.textContent = String(rows.length);
+            if (membersBadgeEl) {
+              membersBadgeEl.textContent = rows.length + (rows.length > 1 ? " membres" : " membre");
+            }
+            if (rows.length > 0 && membersListEl) {
+              membersListEl.innerHTML = rows.map(function (m, idx) {
+                return '<div class="flex items-center justify-between rounded-xl bg-slate-950 border border-slate-800 px-4 py-3">' +
+                  '<div class="flex items-center gap-3">' +
+                  '<span class="text-xs font-black text-amber-400">#' + (idx + 1) + '</span>' +
+                  '<span class="font-bold text-white">' + m.efootball_pseudo + '</span>' +
+                  '</div>' +
+                  '<span class="text-xs text-slate-400">' + m.country + '</span>' +
+                  '</div>';
+              }).join("");
+            }
+          });
+      }
+
+      if (formEl) {
+        formEl.addEventListener("submit", function (e) {
+          e.preventDefault();
+
+          var fullName = document.getElementById("full_name").value.trim();
+          var gender = document.getElementById("gender").value;
+          var efootballPseudo = document.getElementById("efootball_pseudo").value.trim();
+          var country = document.getElementById("country").value.trim();
+          var whatsappRaw = document.getElementById("whatsapp_number").value.trim();
+          var password = document.getElementById("password").value;
+          var confirmPassword = document.getElementById("confirm_password").value;
+
+          if (password !== confirmPassword) {
+            showFeedback("Les deux mots de passe ne correspondent pas.", true);
+            return;
+          }
+
+          var cleanDigits = whatsappRaw.replace(/\D/g, "");
+          if (cleanDigits.length < 6) {
+            showFeedback("Entre un numéro WhatsApp valide.", true);
+            return;
+          }
+
+          submitBtn.disabled = true;
+          submitBtn.textContent = "Inscription en cours...";
+
+          var authEmail = cleanDigits + "@efl-community.app";
+
+          client.auth.signUp({
+            email: authEmail,
+            password: password,
+            options: {
+              data: {
+                full_name: fullName,
+                efootball_pseudo: efootballPseudo,
+                whatsapp_number: whatsappRaw
+              }
+            }
+          }).then(function (authRes) {
+            if (authRes.error) {
+              submitBtn.disabled = false;
+              submitBtn.textContent = "ENTER THE communauté";
+              showFeedback("Erreur lors de la création du compte : " + authRes.error.message, true);
+              return;
+            }
+
+            var userId = authRes.data && authRes.data.user ? authRes.data.user.id : null;
+            if (!userId) {
+              submitBtn.disabled = false;
+              submitBtn.textContent = "ENTER THE communauté";
+              formEl.reset();
+              showFeedback("Compte créé pour " + efootballPseudo + " !");
+              return;
+            }
+
+            client.from("profiles").insert([{
+              id: userId,
+              full_name: fullName,
+              gender: gender,
+              efootball_pseudo: efootballPseudo,
+              country: country,
+              whatsapp_number: whatsappRaw
+            }]).then(function (profRes) {
+              submitBtn.disabled = false;
+              submitBtn.textContent = "ENTER THE communauté";
+
+              if (profRes.error) {
+                showFeedback("Compte créé, mais erreur profil : " + profRes.error.message, true);
+                return;
+              }
+
+              formEl.reset();
+              showFeedback("Bienvenue dans EFOOTBALL COMMUNAUTÉ, " + efootballPseudo + " ! Ton inscription est validée.");
+              loadMembersPreview();
+            });
+          });
+        });
+      }
+
+      loadMembersPreview();
+    })();
+  </script>
+</body>
+  </html>
+  
