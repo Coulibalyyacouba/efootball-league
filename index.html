@@ -8,32 +8,32 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body class="bg-slate-950 text-white min-h-screen flex flex-col justify-between">
-  <header class="sticky top-0 z-30 border-b border-amber-500/30 bg-slate-900/95 backdrop-blur px-4 md:px-6 py-3.5">
+  <header class="border-b border-amber-500/30 bg-slate-900 px-4 md:px-6 py-3.5">
     <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-3">
       <div>
         <span class="text-[10px] font-bold tracking-widest uppercase text-amber-400 block">EFL • eFootball Mobile</span>
         <h1 class="text-lg md:text-xl font-black tracking-tight text-white">EFOOTBALL LEAGUE</h1>
       </div>
 
-      <nav class="flex flex-wrap items-center gap-1.5 md:gap-2 text-xs font-bold">
-        <button type="button" data-tab="accueil"
-          class="nav-btn px-3 py-2 rounded-lg bg-amber-400 text-slate-950 transition">
+      <nav id="main-nav" class="flex flex-wrap items-center gap-1.5 md:gap-2 text-xs font-bold">
+        <button type="button" id="btn-accueil" onclick="openSection('accueil')"
+          class="px-3 py-2 rounded-lg bg-amber-400 text-slate-950">
           Accueil
         </button>
-        <button type="button" data-tab="tournois"
-          class="nav-btn px-3 py-2 rounded-lg bg-slate-800 text-slate-300 hover:text-white transition">
+        <button type="button" id="btn-tournois" onclick="openSection('tournois')"
+          class="px-3 py-2 rounded-lg bg-slate-800 text-slate-300">
           Tournois
         </button>
-        <button type="button" data-tab="classement"
-          class="nav-btn px-3 py-2 rounded-lg bg-slate-800 text-slate-300 hover:text-white transition">
+        <button type="button" id="btn-classement" onclick="openSection('classement')"
+          class="px-3 py-2 rounded-lg bg-slate-800 text-slate-300">
           Classement
         </button>
-        <button type="button" data-tab="reglement"
-          class="nav-btn px-3 py-2 rounded-lg bg-slate-800 text-slate-300 hover:text-white transition">
+        <button type="button" id="btn-reglement" onclick="openSection('reglement')"
+          class="px-3 py-2 rounded-lg bg-slate-800 text-slate-300">
           Règlement
         </button>
-        <button type="button" data-tab="inscription"
-          class="nav-btn px-3.5 py-2 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 hover:bg-emerald-500/30 transition">
+        <button type="button" id="btn-inscription" onclick="openSection('inscription')"
+          class="px-3.5 py-2 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">
           Rejoindre
         </button>
       </nav>
@@ -42,8 +42,9 @@
 
   <main class="max-w-5xl w-full mx-auto px-4 md:px-6 py-8 space-y-8 flex-1">
 
-    <div id="tab-accueil" class="tab-panel space-y-8">
-      <section class="rounded-2xl bg-gradient-to-br from-slate-900 via-slate-900 to-amber-950/40 border border-amber-500/30 p-6 md:p-10 shadow-xl space-y-5">
+    <!-- SECTION ACCUEIL -->
+    <section id="sec-accueil" style="display: block;" class="space-y-8">
+      <div class="rounded-2xl bg-gradient-to-br from-slate-900 via-slate-900 to-amber-950/40 border border-amber-500/30 p-6 md:p-10 shadow-xl space-y-5">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <span class="text-xs uppercase tracking-widest text-amber-400 font-bold">Plateforme Officielle eFootball Mobile</span>
           <span id="db-status" class="text-xs px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300">
@@ -59,18 +60,18 @@
         </p>
 
         <div class="flex flex-wrap gap-3 pt-2">
-          <button type="button" data-goto="inscription"
-            class="px-6 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs md:text-sm uppercase tracking-wider transition shadow-lg">
+          <button type="button" onclick="openSection('inscription')"
+            class="px-6 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs md:text-sm uppercase tracking-wider shadow-lg">
             Intégrer la communauté
           </button>
-          <button type="button" data-goto="tournois"
-            class="px-5 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs md:text-sm border border-slate-700 transition">
+          <button type="button" onclick="openSection('tournois')"
+            class="px-5 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs md:text-sm border border-slate-700">
             Explorer les tournois
           </button>
         </div>
-      </section>
+      </div>
 
-      <section class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
         <div class="rounded-xl bg-slate-900 border border-slate-800 p-4">
           <p class="text-xs text-slate-400 uppercase font-semibold">Membres actifs</p>
           <p id="stat-members" class="text-2xl font-black text-amber-400 mt-1">0</p>
@@ -87,43 +88,44 @@
           <p class="text-xs text-slate-400 uppercase font-semibold">Preuves Matchs</p>
           <p class="text-lg md:text-xl font-black text-white mt-1">Captures vérifiées</p>
         </div>
-      </section>
+      </div>
 
-      <section class="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <div data-goto="tournois" class="cursor-pointer rounded-2xl bg-slate-900 border border-slate-800 hover:border-amber-500/40 p-5 space-y-2 transition">
-          <span class="text-xs font-bold uppercase tracking-wider text-amber-400">01 • Compétitions</span>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <button type="button" onclick="openSection('tournois')" class="text-left rounded-2xl bg-slate-900 border border-slate-800 p-5 space-y-2">
+          <span class="text-xs font-bold uppercase tracking-wider text-amber-400 block">01 • Compétitions</span>
           <h3 class="text-lg font-black text-white">Tournois &amp; Divisions</h3>
           <p class="text-xs text-slate-400 leading-relaxed">
             Consulte les ligues ouvertes, les places disponibles et les calendriers de journées avant de t'inscrire.
           </p>
-        </div>
+        </button>
 
-        <div data-goto="classement" class="cursor-pointer rounded-2xl bg-slate-900 border border-slate-800 hover:border-amber-500/40 p-5 space-y-2 transition">
-          <span class="text-xs font-bold uppercase tracking-wider text-amber-400">02 • Performances</span>
+        <button type="button" onclick="openSection('classement')" class="text-left rounded-2xl bg-slate-900 border border-slate-800 p-5 space-y-2">
+          <span class="text-xs font-bold uppercase tracking-wider text-amber-400 block">02 • Performances</span>
           <h3 class="text-lg font-black text-white">Classements &amp; Membres</h3>
           <p class="text-xs text-slate-400 leading-relaxed">
             Visualise les tableaux de points, la différence de buts et la liste des joueurs déjà inscrits dans la communauté.
           </p>
-        </div>
+        </button>
 
-        <div data-goto="reglement" class="cursor-pointer rounded-2xl bg-slate-900 border border-slate-800 hover:border-amber-500/40 p-5 space-y-2 transition">
-          <span class="text-xs font-bold uppercase tracking-wider text-amber-400">03 • Fair-Play</span>
+        <button type="button" onclick="openSection('reglement')" class="text-left rounded-2xl bg-slate-900 border border-slate-800 p-5 space-y-2">
+          <span class="text-xs font-bold uppercase tracking-wider text-amber-400 block">03 • Fair-Play</span>
           <h3 class="text-lg font-black text-white">Charte &amp; Règlement</h3>
           <p class="text-xs text-slate-400 leading-relaxed">
             Smart Assist interdit, délais de match, validation par capture d'écran : découvre nos règles officielles.
           </p>
-        </div>
-      </section>
-    </div>
+        </button>
+      </div>
+    </section>
 
-    <div id="tab-tournois" class="tab-panel hidden space-y-6">
+    <!-- SECTION TOURNOIS -->
+    <section id="sec-tournois" style="display: none;" class="space-y-6">
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h2 class="text-2xl font-black text-amber-400">Tournois &amp; Divisions EFL</h2>
           <p class="text-sm text-slate-400">Aperçu des compétitions organisées sur la plateforme.</p>
         </div>
-        <button type="button" data-goto="inscription"
-          class="px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs uppercase tracking-wider">
+        <button type="button" onclick="openSection('inscription')"
+          class="px-4 py-2.5 rounded-xl bg-amber-400 text-slate-950 font-black text-xs uppercase tracking-wider">
           Créer un compte pour participer
         </button>
       </div>
@@ -140,7 +142,7 @@
           </p>
           <div class="pt-2 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
             <span>Places : 20 joueurs</span>
-            <button type="button" data-goto="inscription" class="text-amber-400 font-bold hover:underline">S'inscrire →</button>
+            <button type="button" onclick="openSection('inscription')" class="text-amber-400 font-bold">S'inscrire →</button>
           </div>
         </div>
 
@@ -155,20 +157,21 @@
           </p>
           <div class="pt-2 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
             <span>Places : 32 joueurs</span>
-            <button type="button" data-goto="inscription" class="text-amber-400 font-bold hover:underline">Réserver ma place →</button>
+            <button type="button" onclick="openSection('inscription')" class="text-amber-400 font-bold">Réserver ma place →</button>
           </div>
         </div>
       </div>
-    </div>
+    </section>
 
-    <div id="tab-classement" class="tab-panel hidden space-y-6">
+    <!-- SECTION CLASSEMENT -->
+    <section id="sec-classement" style="display: none;" class="space-y-6">
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h2 class="text-2xl font-black text-amber-400">Classement &amp; Joueurs inscrits</h2>
           <p class="text-sm text-slate-400">Découvre les membres déjà présents dans l'arène EFL.</p>
         </div>
-        <button type="button" data-goto="inscription"
-          class="px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs uppercase tracking-wider">
+        <button type="button" onclick="openSection('inscription')"
+          class="px-4 py-2.5 rounded-xl bg-amber-400 text-slate-950 font-black text-xs uppercase tracking-wider">
           Rejoindre le classement
         </button>
       </div>
@@ -182,9 +185,10 @@
           Aucun membre inscrit pour l'instant. Sois le premier à rejoindre la communauté !
         </div>
       </div>
-    </div>
+    </section>
 
-    <div id="tab-reglement" class="tab-panel hidden space-y-6">
+    <!-- SECTION RÈGLEMENT -->
+    <section id="sec-reglement" style="display: none;" class="space-y-6">
       <div class="rounded-2xl bg-slate-900 border border-slate-800 p-6 md:p-8 space-y-5">
         <h2 class="text-2xl font-black text-amber-400">Règlement Officiel EFOOTBALL LEAGUE</h2>
         <div class="space-y-4 text-sm text-slate-300">
@@ -202,16 +206,17 @@
           </div>
         </div>
         <div class="pt-2">
-          <button type="button" data-goto="inscription"
-            class="px-6 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs uppercase tracking-wider">
+          <button type="button" onclick="openSection('inscription')"
+            class="px-6 py-3 rounded-xl bg-amber-400 text-slate-950 font-black text-xs uppercase tracking-wider">
             J'accepte les règles — Créer mon compte
           </button>
         </div>
       </div>
-    </div>
+    </section>
 
-    <div id="tab-inscription" class="tab-panel hidden">
-      <section class="max-w-2xl mx-auto rounded-2xl bg-gradient-to-br from-slate-900 via-slate-900 to-amber-950/40 border border-amber-500/30 p-6 md:p-8 shadow-xl space-y-6">
+    <!-- SECTION INSCRIPTION -->
+    <section id="sec-inscription" style="display: none;">
+      <div class="max-w-2xl mx-auto rounded-2xl bg-gradient-to-br from-slate-900 via-slate-900 to-amber-950/40 border border-amber-500/30 p-6 md:p-8 shadow-xl space-y-6">
         <div class="text-center space-y-2">
           <h2 class="text-3xl md:text-4xl font-black tracking-tight text-amber-400">
             EFOOTBALL COMMUNAUTÉ.
@@ -290,15 +295,15 @@
 
           <div class="pt-3">
             <button id="submit-btn" type="submit"
-              class="w-full px-6 py-3.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-sm uppercase tracking-wider transition shadow-lg">
+              class="w-full px-6 py-3.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-sm uppercase tracking-wider shadow-lg">
               ENTER THE communauté
             </button>
           </div>
         </form>
 
-        <div id="form-feedback" class="hidden text-sm px-4 py-3 rounded-xl border"></div>
-      </section>
-    </div>
+        <div id="form-feedback" style="display: none;" class="text-sm px-4 py-3 rounded-xl border"></div>
+      </div>
+    </section>
 
   </main>
 
@@ -307,70 +312,38 @@
   </footer>
 
   <script>
-    function switchTab(tabName) {
-      var panels = document.querySelectorAll(".tab-panel");
-      for (var i = 0; i < panels.length; i++) {
-        panels[i].classList.add("hidden");
-      }
-      var target = document.getElementById("tab-" + tabName);
-      if (target) {
-        target.classList.remove("hidden");
-      }
+    var SECTIONS = ["accueil", "tournois", "classement", "reglement", "inscription"];
 
-      var btns = document.querySelectorAll(".nav-btn");
-      for (var j = 0; j < btns.length; j++) {
-        var btn = btns[j];
-        var isActive = btn.getAttribute("data-tab") === tabName;
-        if (btn.getAttribute("data-tab") === "inscription") {
-          btn.className = isActive
-            ? "nav-btn px-3.5 py-2 rounded-lg bg-amber-400 text-slate-950 transition"
-            : "nav-btn px-3.5 py-2 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 hover:bg-emerald-500/30 transition";
-        } else {
-          btn.className = isActive
-            ? "nav-btn px-3 py-2 rounded-lg bg-amber-400 text-slate-950 transition"
-            : "nav-btn px-3 py-2 rounded-lg bg-slate-800 text-slate-300 hover:text-white transition";
+    function openSection(name) {
+      for (var i = 0; i < SECTIONS.length; i++) {
+        var key = SECTIONS[i];
+        var sec = document.getElementById("sec-" + key);
+        var btn = document.getElementById("btn-" + key);
+        if (sec) {
+          sec.style.display = (key === name) ? "block" : "none";
+        }
+        if (btn) {
+          if (key === "inscription") {
+            btn.className = (key === name)
+              ? "px-3.5 py-2 rounded-lg bg-amber-400 text-slate-950"
+              : "px-3.5 py-2 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-500/40";
+          } else {
+            btn.className = (key === name)
+              ? "px-3 py-2 rounded-lg bg-amber-400 text-slate-950"
+              : "px-3 py-2 rounded-lg bg-slate-800 text-slate-300";
+          }
         }
       }
-
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      window.scrollTo(0, 0);
     }
 
-    document.addEventListener("click", function (event) {
-      var navBtn = event.target.closest("[data-tab]");
-      if (navBtn) {
-        switchTab(navBtn.getAttribute("data-tab"));
-        return;
-      }
-      var gotoBtn = event.target.closest("[data-goto]");
-      if (gotoBtn) {
-        switchTab(gotoBtn.getAttribute("data-goto"));
-      }
-    });
-
-    (function initSupabase() {
+    (function () {
       var SUPABASE_URL = "https://rlcjmypxzauxfvezetha.supabase.co";
       var SUPABASE_ANON_KEY = "sb_publishable_BcurzqWZZ5UsWhMcwm5Xbg_AT3G4h3q";
 
-      if (!window.supabase || typeof window.supabase.createClient !== "function") {
-        return;
-      }
+      if (!window.supabase || typeof window.supabase.createClient !== "function") return;
 
       var client = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-      var statusEl = document.getElementById("db-status");
       var statMembersEl = document.getElementById("stat-members");
-      var membersBadgeEl = document.getElementById("members-badge");
-      var membersListEl = document.getElementById("members-list");
-      var formEl = document.getElementById("register-form");
-      var submitBtn = document.getElementById("submit-btn");
-      var feedbackEl = document.getElementById("form-feedback");
-
-      if (statusEl) {
-        statusEl.textContent = "Supabase connecté • Prêt";
-      }
-
-      function showFeedback(message, isError) {
-        if (!feedbackEl) return;
-        feedbackEl.textContent = message;
-        feedbackEl.className = isError
-          ? "text-sm px-4 py-3 rounded-xl border bg-rose-950/60 border-rose-500/40 text-rose-200"
-          : "text-sm px-4 py-3 rounded-xl border 
+      var membersBadgeEl =
+          
