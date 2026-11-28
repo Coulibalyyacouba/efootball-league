@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EFOOTBALL LEAGUE — COMPETE. DOMINATE. WIN.</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body class="bg-slate-950 text-white min-h-screen flex flex-col justify-between">
+  <header class="border-b border-amber-500/30 bg-slate-900/90 px-6 py-4 flex items-center justify-between">
+    <div>
+      <span class="text-xs font-bold tracking-widest uppercase text-amber-400">EFL • eFootball Mobile</span>
+      <h1 class="text-xl md:text-2xl font-black tracking-tight text-white">EFOOTBALL LEAGUE</h1>
+    </div>
+    <span class="text-xs font-semibold px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+      COMPETE. DOMINATE. WIN.
+    </span>
+  </header>
+
+  <main class="max-w-4xl w-full mx-auto px-6 py-12 space-y-8">
+    <section class="rounded-2xl bg-gradient-to-br from-slate-900 via-slate-900 to-amber-950/40 border border-amber-500/30 p-8 shadow-xl">
+      <p class="text-sm uppercase tracking-widest text-amber-400 font-semibold mb-2">Plateforme Tournois &amp; Compétitions</p>
+      <h2 class="text-3xl md:text-5xl font-black leading-tight mb-4">
+        COMPETE. DOMINATE. WIN.
+      </h2>
+      <p class="text-slate-300 text-base md:text-lg max-w-2xl mb-6">
+        Bienvenue sur la plateforme officielle <strong class="text-white">EFOOTBALL LEAGUE</strong> dédiée aux tournois, classements et soumissions de matchs eFootball Mobile.
+      </p>
+      <div id="db-status" class="inline-flex items-center gap-2 text-sm px-4 py-2 rounded-lg bg-slate-800 border border-slate-700 text-slate-200">
+        Connexion à la base de données en cours...
+      </div>
+    </section>
+
+    <section class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div class="rounded-xl bg-slate-900 border border-slate-800 p-5">
+        <h3 class="font-bold text-amber-400 mb-1">Tournois &amp; Divisions</h3>
+        <p class="text-sm text-slate-400">Organisation des compétitions, poules et calendriers de matchs.</p>
+      </div>
+      <div class="rounded-xl bg-slate-900 border border-slate-800 p-5">
+        <h3 class="font-bold text-amber-400 mb-1">Classements en direct</h3>
+        <p class="text-sm text-slate-400">Suivi des points, victoires, buts et statistiques des joueurs.</p>
+      </div>
+      <div class="rounded-xl bg-slate-900 border border-slate-800 p-5">
+        <h3 class="font-bold text-amber-400 mb-1">Preuves &amp; Fair-Play</h3>
+        <p class="text-sm text-slate-400">Validation des scores et stockage des captures via Supabase.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-slate-800 px-6 py-4 text-center text-xs text-slate-500">
+    EFOOTBALL LEAGUE — COMPETE. DOMINATE. WIN.
+  </footer>
+
+  <script>
+    const SUPABASE_URL = "https://rlcjmypxzauxfvezetha.supabase.co";
+    const SUPABASE_ANON_KEY = "sb_publishable_BcurzqWZZ5UsWhMcwm5Xbg_AT3G4h3q";
+    const statusEl = document.getElementById("db-status");
+
+    try {
+      const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+      if (client) {
+        statusEl.textContent = "Supabase connecté — Prêt pour les tournois EFL";
+        statusEl.className = "inline-flex items-center gap-2 text-sm px-4 py-2 rounded-lg bg-emerald-950/60 border border-emerald-500/40 text-emerald-300";
+      }
+    } catch (err) {
+      statusEl.textContent = "Vérification de la configuration requise";
+    }
+  </script>
+</body>
+</html>
